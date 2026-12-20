@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rusulis-klasi.pages.dev/sitemap-index.xml

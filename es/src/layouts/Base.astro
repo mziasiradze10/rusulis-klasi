@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string; image?: string; type?: string; }
+const {
+  title,
+  description = 'რუსული ენის გაკვეთილების მასალები, ქვიზები და სიახლეები V–XII კლასებისთვის.',
+  image = '/og.png',
+  type = 'website',
+} = Astro.props;
+const path = Astro.url.pathname;
+const fullTitle = title ? `${title} – რუსულის კლასი` : 'რუსულის კლასი – მზია მასწავლებელი';
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const nav = [
+  ['/', 'n1', 'მთავარი'],
+  ['/about/', 'n2', 'ჩემ შესახებ'],
+  ['/blog/', 'n3', 'ბლოგი'],
+  ['/resources/', 'n4', 'რესურსები'],
+  ['/quizzes/', 'n5', 'ქვიზები'],
+  ['/contact/', 'n6', 'კონტაქტი'],
+];
+const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
+---
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content="ka_GE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@500;700&family=Noto+Sans+Georgian:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/" style="display:flex;align-items:center;gap:.75rem">
+          <img src="/logo.png" alt="სკოლის ლოგო: გახსნილი წიგნი და კალამი" width="56" height="56" style="width:3.5rem;height:3.5rem;border-radius:50%;flex:none;background:#fff" />
+          <span><span data-i="site">რუსულის კლასი</span><small data-i="by">მზია მასწავლებელი</small></span>
+        </a>
+        <div class="tools">
+          <button class="btn" id="lang" type="button" aria-label="ენის შეცვლა / Change language">EN</button>
+          <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i="menu">მენიუ</button>
+        </div>
+      </div>
+      <nav id="nav" aria-label="მთავარი მენიუ">
+        <ul>
+          {nav.map(([href, key, label]) => (
+            <li><a href={href} data-i={key} aria-current={active(href) ? 'page' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer>
+    <div class="wrap">
+      <p data-i="f3">ნიკო ნიკოლაძის სახელობის ფოთის N2 საჯარო სკოლა</p>
+    </div>
+  </footer>
+  <script is:inline src="/site.js"></script>
+</body>
+</html>

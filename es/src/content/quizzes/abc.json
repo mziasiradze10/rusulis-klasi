@@ -1,0 +1,11 @@
+{
+  "title": "ანბანი და არსებითი სახელი",
+  "description": "4 კითხვა, მათ შორის კითხვა სურათით.",
+  "sample": true,
+  "questions": [
+    {"type":"pic","question":"რა ჰქვია ამ ნივთს რუსულად?","image":"🏠","imageAlt":"სახლის ნახატი","options":[{"text":"дом","correct":true},{"text":"стол"},{"text":"окно"},{"text":"книга"}],"explanation":"дом ნიშნავს «სახლს»."},
+    {"type":"tf","question":"რუსულ ანბანში 33 ასოა.","answer":true,"explanation":"ასეა: რუსულ ანბანში 33 ასოა."},
+    {"type":"multi","question":"რომელი ასოები არ აღნიშნავს ბგერას?","options":[{"text":"Ъ","correct":true},{"text":"Ь","correct":true},{"text":"Ы"},{"text":"Э"}],"explanation":"Ъ (მყარი ნიშანი) და Ь (რბილი ნიშანი) ბგერას არ აღნიშნავს. Ы და Э ბგერებს აღნიშნავს."},
+    {"type":"single","question":"რომელია მდედრობითი სქესის სიტყვა?","options":[{"text":"книга","correct":true},{"text":"стол"},{"text":"окно"},{"text":"дом"}],"explanation":"книга მდედრობითია. стол და дом მამრობითია, окно კი საშუალი სქესისაა."}
+  ]
+}

@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const quizzes = await getCollection('quizzes');
+const data = Object.fromEntries(quizzes.map((q) => [q.id, { title: q.data.title, questions: q.data.questions }]));
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<Base title="ქვიზები" description="მინი-ქვიზები რუსულ ენაში: შეამოწმეთ ცოდნა და მაშინვე ნახეთ ქულა და ახსნა.">
+  <section id="quizzes">
+    <div class="wrap">
+      <h1 style="font:700 1.8rem/1.3 var(--serif);color:var(--blue);margin:0 0 1rem" data-i="z_h">ქვიზები</h1>
+      <p data-i="z_note">შედეგი არსად ინახება. ქვიზი მხოლოდ თქვენს ტელეფონში ან კომპიუტერში მუშაობს.</p>
+      {quizzes.length === 0 && <p class="note" data-i="noquiz">ჯერ ქვიზები არ არის.</p>}
+      <div id="qlist" class="grid">
+        {quizzes.map((q) => (
+          <article class="post">
+            {q.data.sample && <span class="sample" data-i="sm">სანიმუშო, გადაამოწმე</span>}
+            <h3>{q.data.title}</h3>
+            <p>{q.data.description ?? `${q.data.questions.length} კითხვა`}</p>
+            <button type="button" class="cta qs" data-q={q.id} data-i="z_start">დაწყება</button>
+          </article>
+        ))}
+      </div>
+      <div id="qz" hidden></div>
+    </div>
+  </section>
+  <script type="application/json" id="qdata" set:html={json}></script>
+</Base>

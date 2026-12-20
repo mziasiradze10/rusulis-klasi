@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { typeKey, typeLabel } from '../lib/format';
+const res = await getCollection('resources');
+const months = (await getCollection('curriculum')).sort((a, b) => a.data.order - b.data.order);
+const links = await getCollection('links');
+const rendered = await Promise.all(months.map(async (m) => ({ m, C: (await render(m)).Content })));
+const anySample = months.some((m) => m.data.sample);
+---
+<Base title="რესურსები" description="გაკვეთილის გეგმები, პრეზენტაციები, სამუშაო ფურცლები და სასწავლო გეგმა რუსულ ენაში.">
+  <section>
+    <div class="wrap">
+      <h1 style="font:700 1.8rem/1.3 var(--serif);color:var(--blue);margin:0 0 1.25rem" data-i="r_h">რესურსები</h1>
+      <div class="filters" role="group" aria-label="რესურსის ტიპი" data-filter-for="resgrid">
+        <button type="button" data-c="all" aria-pressed="true" data-i="c_all">ყველა</button>
+        <button type="button" data-c="plan" aria-pressed="false" data-i="r_plan">გაკვეთილის გეგმები</button>
+        <button type="button" data-c="ppt" aria-pressed="false" data-i="r_ppt">პრეზენტაციები</button>
+        <button type="button" data-c="ws" aria-pressed="false" data-i="r_ws">სამუშაო ფურცლები</button>
+        <button type="button" data-c="meth" aria-pressed="false" data-i="r_meth">მეთოდური ნაშრომები</button>
+      </div>
+      <p id="resgrid-empty" class="note" hidden data-i="empty">ამ კატეგორიაში ჯერ პოსტები არ არის.</p>
+      {res.length === 0 && <p class="note" data-i="nores">ჯერ რესურსები არ არის.</p>}
+      <div class="grid" id="resgrid">
+        {res.map((r) => (
+          <article class="post res" data-cat={r.data.type}>
+            <span class="tag" data-i={typeKey[r.data.type]}>{typeLabel[r.data.type]}</span>
+            {r.data.sample && <span class="sample" data-i="sm">სანიმუშო, გადაამოწმე</span>}
+            <h3>{r.data.title}</h3>
+            <p class="meta">{r.data.grade}{r.data.format ? `, ${r.data.format}` : ''}</p>
+            {r.data.file
+              ? <a class="dl" style="display:inline-block;text-decoration:none;line-height:1.5" href={r.data.file} download data-i="r_dl">ჩამოტვირთვა</a>
+              : <button type="button" class="dl" disabled data-i="r_dl">ჩამოტვირთვა</button>}
+          </article>
+        ))}
+      </div>
+
+      <h2 class="sub" data-i="r_cur">სასწავლო გეგმა</h2>
+      {anySample && <p><span class="sample" data-i="r_curs">სანიმუშო, გადაამოწმე</span></p>}
+      {rendered.map(({ m, C }, i) => (
+        <details open={i === 0}><summary>{m.data.title}</summary><C /></details>
+      ))}
+
+      <h2 class="sub" data-i="r_links">სასარგებლო ბმულები და ვიდეოები</h2>
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.data.url} target="_blank" rel="noopener">{l.data.title}</a>{l.data.sample && <span class="sample" data-i="sm">სანიმუშო, გადაამოწმე</span>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

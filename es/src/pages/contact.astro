@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+// ფორმის მისამართი (Formspree). სანამ ცარიელია, ფორმა არ ჩანს და საიტზე მხოლოდ ელფოსტაა.
+const FORM_URL = '';
+---
+<Base title="კონტაქტი" description="მისწერეთ მზია მასწავლებელს ფორმით ან ელფოსტით.">
+  <section>
+    <div class="wrap">
+      <h1 style="font:700 1.8rem/1.3 var(--serif);color:var(--blue);margin:0 0 1rem" data-i="f1">კონტაქტი</h1>
+      <p><span data-i="fmail">მომწერეთ პირდაპირ:</span> <a href="mailto:m.siradze10@gmail.com">m.siradze10@gmail.com</a></p>
+      {FORM_URL
+        ? (
+          <form class="cform" method="POST" action={FORM_URL}>
+            <label><span data-i="fn">სახელი</span><input type="text" name="name" autocomplete="name" required /></label>
+            <label><span data-i="fe">თქვენი ელფოსტა (პასუხისთვის)</span><input type="email" name="email" autocomplete="email" required /></label>
+            <label><span data-i="fm">შეტყობინება</span><textarea name="message" rows="5" required></textarea></label>
+            <button type="submit" data-i="fs">გაგზავნა</button>
+          </form>
+        )
+        : <p class="note" data-i="fsoon">საკონტაქტო ფორმა მალე დაემატება. ახლა მომწერეთ ელფოსტით.</p>}
+    </div>
+  </section>
+</Base>

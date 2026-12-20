@@ -1,0 +1,134 @@
+# ადმინ-პანელის პარამეტრები (Sveltia CMS).
+# ᲨᲔᲜᲘᲨᲕᲜᲐ: ქვემოთ "repo" ჩაწერეთ თქვენი GitHub მომხმარებლის სახელი და საცავის სახელი,
+# მაგალითად:  mzia-teacher/rusulis-klasi
+backend:
+  name: github
+  repo: ᲩᲐᲬᲔᲠᲔᲗ-ᲛᲝᲛᲮᲛᲐᲠᲔᲑᲚᲘᲡ-ᲡᲐᲮᲔᲚᲘ/rusulis-klasi
+  branch: main
+
+site_url: https://rusulis-klasi.pages.dev
+display_url: https://rusulis-klasi.pages.dev
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: posts
+    label: "ბლოგის პოსტები"
+    label_singular: "პოსტი"
+    folder: src/content/posts
+    extension: md
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{title}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: title, label: "სათაური", widget: string }
+      - { name: date, label: "თარიღი", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - name: category
+        label: "კატეგორია"
+        widget: select
+        options:
+          - { label: "საშინაო დავალებები და განცხადებები", value: hw }
+          - { label: "სიახლეები", value: news }
+          - { label: "ფოტოგალერეა", value: gal }
+          - { label: "მოსწავლეთა პროექტები", value: proj }
+      - { name: image, label: "სურათი (არასავალდებულო)", widget: image, required: false }
+      - { name: imageAlt, label: "სურათის აღწერა (იმისთვის, ვინც ვერ ხედავს)", widget: string, required: false }
+      - { name: sample, label: "ეს სანიმუშო პოსტია (ჩართეთ მხოლოდ სატესტოზე)", widget: boolean, default: false, required: false }
+      - { name: body, label: "ტექსტი", widget: markdown }
+
+  - name: resources
+    label: "რესურსები (ფაილები)"
+    label_singular: "რესურსი"
+    folder: src/content/resources
+    extension: md
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{title}}"
+    media_folder: /public/files
+    public_folder: /files
+    fields:
+      - { name: title, label: "დასახელება", widget: string }
+      - name: type
+        label: "ტიპი"
+        widget: select
+        options:
+          - { label: "გაკვეთილის გეგმა", value: plan }
+          - { label: "პრეზენტაცია", value: ppt }
+          - { label: "სამუშაო ფურცელი", value: ws }
+          - { label: "მეთოდური ნაშრომი", value: meth }
+      - { name: grade, label: "კლასი (მაგ.: VI კლასი)", widget: string }
+      - { name: format, label: "ფორმატი (მაგ.: PDF)", widget: string, required: false }
+      - { name: file, label: "ფაილი (PDF, პრეზენტაცია...)", widget: file, required: false }
+      - { name: sample, label: "ეს სანიმუშოა", widget: boolean, default: false, required: false }
+
+  - name: curriculum
+    label: "სასწავლო გეგმა (თვეები)"
+    label_singular: "თვე"
+    folder: src/content/curriculum
+    extension: md
+    create: true
+    slug: "{{fields.order}}-{{hour}}{{minute}}"
+    summary: "{{order}}. {{title}}"
+    fields:
+      - { name: title, label: "თვის სახელი", widget: string }
+      - { name: order, label: "რიგითი ნომერი (1, 2, 3...)", widget: number, value_type: int, min: 1 }
+      - { name: sample, label: "ეს სანიმუშოა", widget: boolean, default: false, required: false }
+      - { name: body, label: "თემები (სია)", widget: markdown }
+
+  - name: links
+    label: "სასარგებლო ბმულები"
+    label_singular: "ბმული"
+    folder: src/content/links
+    extension: md
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: "დასახელება", widget: string }
+      - { name: url, label: "ბმული (https://...)", widget: string }
+      - { name: sample, label: "ეს სანიმუშოა", widget: boolean, default: false, required: false }
+
+  - name: quizzes
+    label: "ქვიზები"
+    label_singular: "ქვიზი"
+    folder: src/content/quizzes
+    extension: json
+    format: json
+    create: true
+    slug: "quiz-{{year}}{{month}}{{day}}-{{hour}}{{minute}}"
+    summary: "{{title}}"
+    media_folder: /public/uploads
+    public_folder: /uploads
+    fields:
+      - { name: title, label: "ქვიზის სახელი", widget: string }
+      - { name: description, label: "მოკლე აღწერა", widget: string, required: false }
+      - { name: sample, label: "ეს სანიმუშოა", widget: boolean, default: false, required: false }
+      - name: questions
+        label: "კითხვები"
+        label_singular: "კითხვა"
+        widget: list
+        summary: "{{fields.question}}"
+        fields:
+          - name: type
+            label: "კითხვის ტიპი"
+            widget: select
+            options:
+              - { label: "ერთი სწორი პასუხი", value: single }
+              - { label: "რამდენიმე სწორი პასუხი", value: multi }
+              - { label: "სწორია / მცდარია", value: tf }
+              - { label: "კითხვა სურათით ან რუკით", value: pic }
+          - { name: question, label: "კითხვა", widget: string }
+          - { name: image, label: "ემოჯი სურათის ნაცვლად (მაგ.: 🏠), არასავალდებულო", widget: string, required: false }
+          - { name: picture, label: "სურათი ან რუკა (არასავალდებულო)", widget: image, required: false }
+          - { name: imageAlt, label: "სურათის აღწერა", widget: string, required: false }
+          - name: options
+            label: "პასუხის ვარიანტები (არ ივსება, თუ ტიპია „სწორია / მცდარია“)"
+            widget: list
+            required: false
+            summary: "{{fields.text}}"
+            fields:
+              - { name: text, label: "პასუხი", widget: string }
+              - { name: correct, label: "ეს სწორი პასუხია", widget: boolean, default: false, required: false }
+          - { name: answer, label: "სწორია თუ მცდარი? (ჩართეთ = „სწორია“; მხოლოდ ტიპისთვის „სწორია / მცდარია“)", widget: boolean, default: false, required: false }
+          - { name: explanation, label: "ახსნა (გამოჩნდება პასუხის შემდეგ)", widget: text }

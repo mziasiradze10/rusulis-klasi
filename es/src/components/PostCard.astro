@@ -1,0 +1,11 @@
+---
+import { fmt, catKey, catLabel } from '../lib/format';
+const { post } = Astro.props;
+const d = post.data;
+---
+<article class="post" data-cat={d.category}>
+  <span class="tag" data-i={catKey[d.category]}>{catLabel[d.category]}</span>
+  {d.sample && <span class="sample" data-i="sm">სანიმუშო, გადაამოწმე</span>}
+  <h3><a href={`/blog/${post.id}/`}>{d.title}</a></h3>
+  <p class="date">{fmt(d.date)}</p>
+</article>
